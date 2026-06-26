@@ -1,0 +1,10 @@
+{
+  "name": "RunMate SA",
+  "slug": "runmate-sa",
+  "version": "0.2.0",
+  "theme": {
+    "primary": "#10B981",
+    "background": "#F8FAFC",
+    "text": "#111827"
+  }
+}

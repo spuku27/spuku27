@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RunMate SA MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-shell" aria-label="RunMate SA mobile prototype">
+    <section class="screen active" id="welcome">
+      <div class="hero-logo">🏃</div>
+      <h1>Get Anything Done.</h1>
+      <p>Find trusted runners near you.</p>
+      <button class="outline" data-go="customer">G Continue with Google</button>
+      <button class="outline" data-go="customer"> Continue with Apple</button>
+      <button data-go="signup">Sign Up</button>
+      <button class="outline" data-go="customer">Login</button>
+    </section>
+
+    <section class="screen" id="signup">
+      <header><span class="logo">🏃</span><div><h2>Create Account</h2><p>Join as a customer or verified runner</p></div></header>
+      <div class="form-grid">
+        <input placeholder="First Name" /><input placeholder="Last Name" /><input placeholder="Phone Number" />
+        <input placeholder="Email" /><input placeholder="Password" type="password" /><input placeholder="Confirm Password" type="password" />
+      </div>
+      <h3>Role</h3><div class="chips"><span class="chip active">Customer</span><span class="chip">Runner</span></div>
+      <button data-go="customer">Create Account</button>
+    </section>
+
+    <section class="screen" id="customer">
+      <header><span class="logo">🏃</span><div><h2>Good Morning, John 👋</h2><p>What do you need today?</p></div></header>
+      <label class="search">⌕ <input placeholder="What do you need today?" /></label>
+      <h3>Quick Actions</h3><div class="quick-actions" id="quickActions"></div>
+      <button data-go="post">+ Post New Errand</button>
+    </section>
+
+    <section class="screen" id="post">
+      <header><span class="logo">📦</span><div><h2>Post New Errand</h2><p>Describe the job and set your budget</p></div></header>
+      <div class="form-grid"><input placeholder="Title" /><textarea placeholder="Description"></textarea><input placeholder="Category" /><input placeholder="Pickup Address" /><input placeholder="Delivery Address" /><input placeholder="Budget" /><input placeholder="Date" /><input placeholder="Time" /><input placeholder="Photo Upload" /></div>
+      <button data-go="details">Post Job</button>
+    </section>
+
+    <section class="screen" id="details">
+      <header><span class="logo">📍</span><div><h2>Job Details</h2><p>Waiting for Runner</p></div></header>
+      <article class="card"><h3>Collect parcel from Sandton City</h3><p>Fragile parcel from locker B12. Please handle with care and call at reception.</p><ul><li>Budget: R180</li><li>Distance: 4.1 km</li><li>Pickup: Sandton City</li><li>Drop-off: Melville</li><li>Customer Notes: Bring ID</li><li>Status: Waiting for Runner</li></ul></article>
+    </section>
+
+    <section class="screen" id="runner">
+      <header><span class="logo">🏃</span><div><h2>Available Jobs Nearby</h2><p>Choose errands that fit your route</p></div></header>
+      <div class="chips"><span class="chip active">Distance</span><span class="chip">Category</span><span class="chip">Minimum Pay</span></div>
+      <div id="jobs"></div>
+    </section>
+
+    <section class="screen" id="accepted">
+      <header><span class="logo">✅</span><div><h2>Accepted Job</h2><p>Customer: Amina Jacobs ★ 4.9</p></div></header>
+      <div class="two-col"><button class="outline">🧭 Navigate</button><button class="outline" data-go="chat">💬 Chat</button><button class="outline">📞 Call</button><button data-go="progress">▶ Start Job</button></div>
+    </section>
+
+    <section class="screen" id="progress">
+      <header><span class="logo">🚚</span><div><h2>Job Progress</h2><p>Automatic status timeline</p></div></header>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="screen" id="chat"><header><span class="logo">💬</span><div><h2>Messages</h2><p>Photo, location, typing and read receipts</p></div></header><article class="card chat"><p class="left">Hi, I am arriving in 5 minutes.</p><p class="right">Great, sharing gate location now 📍</p><small>Runner is typing... ✓✓</small></article></section>
+    <section class="screen" id="wallet"><header><span class="logo">💳</span><div><h2>Wallet</h2><p>Earnings and withdrawals</p></div></header><article class="card"><strong class="balance">R 1,842.00</strong><p>Pending Earnings: R320 • Completed Earnings: R1,522</p><button>Withdraw</button></article><ul class="list"><li>Payment received R180</li><li>Withdrawal R500</li><li>Refund processed R75</li></ul></section>
+    <section class="screen" id="orders"><header><span class="logo">🧾</span><div><h2>Customer Orders</h2><p>Active, completed and cancelled</p></div></header><div id="ordersList"></div></section>
+    <section class="screen" id="profile"><header><span class="logo">👤</span><div><h2>Profile</h2><p>Verified • 4.8 rating • 37 jobs</p></div></header><ul class="list"><li>Profile Photo</li><li>Verification Status</li><li>Settings</li><li>Payment Methods</li><li>Help Centre</li><li>Logout</li></ul><button class="outline" data-go="admin">Open Admin Dashboard</button></section>
+    <section class="screen admin" id="admin"><header><span class="logo">📊</span><div><h2>Admin Dashboard</h2><p>Operations and trust controls</p></div></header><div class="stats"><article>Total Users<br><strong>2,481</strong></article><article>Active Runners<br><strong>184</strong></article><article>Today’s Jobs<br><strong>73</strong></article><article>Revenue<br><strong>R18.4k</strong></article></div><div class="chart"><i></i><i></i><i></i><i></i></div><div class="two-col"><button class="outline">Approve Runner</button><button class="outline">Suspend User</button><button class="outline">Refund Payments</button><button class="outline">View Disputes</button></div><h3>Database Collections</h3><p>users • jobs • messages • payments • reviews • notifications • wallet • verification</p><h3>Future Features</h3><p>Live GPS • SOS Button • AI Price Estimation • Recurring Errands • Subscriptions • Business Accounts • Insurance • Referral System • Promo Codes • Dark Mode</p></section>
+
+    <nav class="bottom-nav"><button data-go="customer">⌂<span>Home</span></button><button data-go="orders">▣<span>Jobs</span></button><button data-go="chat">✉<span>Messages</span></button><button data-go="profile">◉<span>Profile</span></button></nav>
+    <div class="role-switch"><button data-go="customer">Customer</button><button data-go="runner">Runner</button><button data-go="wallet">Wallet</button></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
