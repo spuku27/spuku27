@@ -1,0 +1,11 @@
+const quickActions=[['📦','Collect Parcel'],['🛒','Grocery Shopping'],['💊','Pharmacy Pickup'],['📄','Document Delivery'],['🚗','Courier'],['🏛','Queue Standing']];
+const jobs=[['Pick up Clicks prescription','2.4 km','28 min','R120'],['Collect parcel in Rosebank','4.1 km','40 min','R180'],['Stand in queue at Home Affairs','1.2 km','2 hrs','R350']];
+const steps=['Accepted','Travelling','Picked Up','On The Way','Delivered','Completed'];
+const orders=['Active: Pharmacy pickup','Completed: Grocery shopping','Cancelled: Courier request'];
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelector('.bottom-nav').style.display=id==='welcome'||id==='signup'?'none':'grid'};
+document.addEventListener('click',event=>{const target=event.target.closest('[data-go]');if(target)show(target.dataset.go)});
+document.getElementById('quickActions').innerHTML=quickActions.map(([icon,label])=>`<article data-go="post"><span>${icon}</span>${label}</article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(([title,distance,eta,budget])=>`<article class="card"><h3>${title}</h3><p>${distance} • ${eta} • ${budget}</p><button data-go="accepted">Accept</button></article>`).join('');
+document.getElementById('timeline').innerHTML=steps.map((step,index)=>`<li class="${index<4?'done':''}"><b></b>${step}</li>`).join('');
+document.getElementById('ordersList').innerHTML=orders.map(order=>`<article class="card" data-go="details"><h3>${order}</h3><p>Tap to open full tracking.</p></article>`).join('');
+show('welcome');
