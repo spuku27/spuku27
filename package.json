@@ -1,0 +1,12 @@
+{
+  "name": "runmate-sa",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Runnable RunMate SA MVP prototype",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
